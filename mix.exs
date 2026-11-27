@@ -17,7 +17,7 @@ defmodule Frontman.MixProject do
         {:telemetry, "~> 1.0"},
         {:plug, "~> 1.18"},
         {:muontrap, "~> 2.0"},
-        {:finch, "~> 0.23.0"},
+        {:finch, "~> 0.23"},
         {:jason, "~> 1.4"},
         {:opentelemetry_api, "~> 1.5"},
         {:bandit, "~> 1.0", only: :test}
