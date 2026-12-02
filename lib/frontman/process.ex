@@ -19,6 +19,8 @@ defmodule Frontman.Process do
   catch
     :exit, {:noproc, _} -> :ok
     :exit, {:normal, _} -> :ok
+    # The daemon can see the child we just killed exit before GenServer.stop reaches it.
+    :exit, {{:error_exit_status, _}, {GenServer, :stop, _}} -> :ok
   end
 
   defp stop_children(wrapper) do
