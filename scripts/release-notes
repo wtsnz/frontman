@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Usage: scripts/release-notes 0.1.0
+# Checks that the repository is ready to release VERSION and prints its CHANGELOG section.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+version="${1:?usage: scripts/release-notes VERSION}"
+version="${version#v}"
+fail() { echo "release-notes: $*" >&2; exit 1; }
+
+project_version=$(sed -n 's/^ *version: "\([^"]*\)",$/\1/p' mix.exs | head -1)
+[ "$project_version" = "$version" ] || fail "mix.exs has version \"$project_version\", not \"$version\""
+
+for doc in README.md docs/setup.md; do
+  grep -qF "tag: \"v$version\"" "$doc" || fail "$doc doesn't install tag: \"v$version\""
+done
+
+notes=$(awk -v heading="## $version" '
+  index($0, heading) == 1 && (length($0) == length(heading) || substr($0, length(heading) + 1, 1) == " ") { found = 1; next }
+  found && /^## / { exit }
+  found { print }
+' CHANGELOG.md | sed -e '/./,$!d')
+[ -n "$notes" ] || fail "CHANGELOG.md has no \"## $version\" section"
+
+printf '%s\n' "$notes"
