@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-Initial extraction from a Phoenix, Ash and TanStack Start application. Experimental; not published to Hex.
+## 0.1.0 (2026-12-02)
+
+Initial extraction from a Phoenix, Ash and TanStack Start application. Experimental; released as a Git tag, not on Hex.
 
 - Independently named supervised pools with readiness handshakes.
 - Streaming Plug proxy with backend route passthrough and trace propagation.

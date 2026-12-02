@@ -81,15 +81,15 @@ those.
 
 ## Install
 
-Frontman is a Git dependency for now:
+Frontman is a Git dependency for now. Pin a release tag:
 
 ```elixir
-{:frontman, github: "wtsnz/frontman", branch: "main"}
+{:frontman, github: "wtsnz/frontman", tag: "v0.1.0"}
 ```
 
-Run `mix deps.get` and commit `mix.lock`. To pin a commit in `mix.exs` as well, use
-`ref: "<commit SHA>"` instead of `branch: "main"`. For local work next to an application, use
-`{:frontman, path: "../frontman"}`.
+Run `mix deps.get` and commit `mix.lock`. [Releases](https://github.com/wtsnz/frontman/releases)
+lists each tag with its changes. To try unreleased changes, use `branch: "main"` instead. For local
+work next to an application, use `{:frontman, path: "../frontman"}`.
 
 ## Quick start
 
@@ -371,7 +371,8 @@ MIX_ENV=test mix run examples/admission.exs
 MIX_ENV=test mix run examples/page_cache.exs
 ```
 
-`mix hex.build` only builds a local tarball. Publishing to Hex is a separate, manual step.
+`mix hex.build` only builds a local tarball; nothing is published to Hex. Releases are Git tags.
+See [Releasing](docs/releasing.md).
 See [CHANGELOG.md](CHANGELOG.md) for changes.
 
 ## License

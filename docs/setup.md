@@ -14,7 +14,7 @@ By the end, Phoenix will:
 
 ```elixir
 # mix.exs
-{:frontman, github: "wtsnz/frontman", branch: "main"}
+{:frontman, github: "wtsnz/frontman", tag: "v0.1.0"}
 ```
 
 ```sh
