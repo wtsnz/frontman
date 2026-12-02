@@ -200,11 +200,11 @@ mode in development builds and staging, not production.
 Builds the frontend with a pinned Node and copies Node and the build into `priv` for a release.
 See [Setup](setup.md#9-ship-it-in-a-release). Configure it in `config :frontman, :package`.
 Each option except `build` can also be given on the command line, for example
-`--node-version 22.22.2` or `--frontend assets/app`.
+`--node-version 26.14.0` or `--frontend assets/app`.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `node_version` | required | Exact Node version, such as `"22.22.2"`. |
+| `node_version` | required | Exact Node version, such as `"26.14.0"`. |
 | `frontend` | `"frontend"` | Directory with `package.json` and `package-lock.json`. |
 | `build` | `["run", "build"]` | npm arguments that build the frontend. |
 | `output` | `".output"` | The build's output directory, inside `frontend`. |

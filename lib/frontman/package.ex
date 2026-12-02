@@ -233,14 +233,14 @@ defmodule Frontman.Package do
     if Regex.match?(~r/\A\d+\.\d+\.\d+\z/, version),
       do: version,
       else:
-        Mix.raise("node_version must be an exact version such as \"22.22.2\", got: #{version}")
+        Mix.raise("node_version must be an exact version such as \"26.14.0\", got: #{version}")
   end
 
   defp node_version!(nil) do
     Mix.raise("""
     Set the Node version to package, for example:
 
-        config :frontman, :package, node_version: "22.22.2"
+        config :frontman, :package, node_version: "26.14.0"
     """)
   end
 

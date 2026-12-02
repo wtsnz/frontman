@@ -25,11 +25,11 @@ defmodule Mix.Tasks.Frontman.Package do
 
       # config/config.exs
       config :frontman, :package,
-        node_version: "22.22.2"
+        node_version: "26.14.0"
 
   | Option | Default | Description |
   | --- | --- | --- |
-  | `node_version` | required | Exact Node version, such as `"22.22.2"`. |
+  | `node_version` | required | Exact Node version, such as `"26.14.0"`. |
   | `frontend` | `"frontend"` | The directory with `package.json` and `package-lock.json`. |
   | `build` | `["run", "build"]` | npm arguments that build the frontend. |
   | `output` | `".output"` | The build's output directory, inside `frontend`. |
