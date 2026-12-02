@@ -139,7 +139,7 @@ before `mix release`, for example as your `assets.deploy` alias:
 
 ```elixir
 # config/config.exs
-config :frontman, :package, node_version: "22.22.2"
+config :frontman, :package, node_version: "26.14.0"
 
 # mix.exs, in aliases/0
 "assets.deploy": ["frontman.package"]

@@ -492,7 +492,7 @@ Pin the Node version and run the task before `mix release`:
 
 ```elixir
 # config/config.exs
-config :frontman, :package, node_version: "22.22.2"
+config :frontman, :package, node_version: "26.14.0"
 ```
 
 ```elixir
@@ -555,7 +555,8 @@ RUN --mount=type=cache,target=/root/.cache/frontman \
 
 With `PHX_SERVER=true`, the pool starts after the endpoint. The runtime image needs `ps` and
 `kill`, and the shared libraries Node links: glibc, `libstdc++` and `libgcc_s`, which Debian and
-Ubuntu images include. To use a Node installed on the host instead, skip the task and set
+Ubuntu images include. Node 26 also links `libatomic`, which slim images leave out; install the
+`libatomic1` package. To use a Node installed on the host instead, skip the task and set
 `NODE_BINARY`. Frontman gives each worker `SERVER_SHUTDOWN_TIMEOUT=4` (seconds), which Nitro uses
 to drain connections on SIGTERM.
 
